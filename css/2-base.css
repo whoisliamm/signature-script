@@ -1,0 +1,24 @@
+/* ---------- 2. Reset dan dasar ---------- */
+*,*::before,*::after{box-sizing:inherit}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Atribut hidden harus selalu menang atas display milik kelas seperti .btn atau .more */
+[hidden]{display:none !important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--topbar-h) + var(--bw));-webkit-text-size-adjust:100%}
+/* Bar pilihan menempel di bawah: elemen yang difokus atau digulir tidak boleh tertutup olehnya */
+html:has(body.has-bar){scroll-padding-bottom:var(--choice-bar-space)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body.has-bar{padding-bottom:var(--choice-bar-space)}
+img,svg{max-width:100%}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--accent-ink)}
+a[href],button,summary,select,label[for],label:has(> input[type="checkbox"]),input[type="checkbox"],input[type="range"]{cursor:pointer}
+:disabled,[aria-disabled="true"]{cursor:not-allowed}
+:focus-visible{outline:var(--ring) solid var(--accent-ink);outline-offset:var(--space-2);border-radius:var(--r-xs)}
+/* Judul yang menerima fokus lewat skrip (h1 saat kembali dari katalog, h2 di section dan dialog) tidak perlu cincin fokus */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:var(--space-12);top:calc(-1 * var(--space-64));z-index:30;padding:var(--space-8) var(--space-16);border-radius:var(--r-sm);background:var(--ink);color:var(--bg);text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + var(--space-8))}
+/* Wadah gradasi é: tidak boleh display:none, karena gradasi di SVG tersembunyi tidak tergambar */
+.glass-defs{position:absolute;width:0;height:0;overflow:hidden}

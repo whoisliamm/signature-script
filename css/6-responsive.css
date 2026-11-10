@@ -1,0 +1,102 @@
+/* ---------- 6. Responsif dan gerak ----------
+   Titik henti (media query tidak bisa memakai var()):
+   1200 = posisi é desktop (JS memakai angka yang sama), 1024 = kolom toolbar dan grid katalog,
+   900 = dua kolom langkah 3, kaca tanpa blur, pratinjau mini (JS memakai angka yang sama),
+   760 = tautan situs di navbar, 720 = chip geser, 640 = kartu geser, 560 = navbar ringkas.
+   Satu aturan penulisan: min-width:N dan max-width:(N − 0,02) supaya tidak ada lebar yang terkena keduanya.
+   Urutan: min-width naik, lalu max-width turun */
+
+/* Toolbar katalog: nama, cari, suasana, gaya, tanda ♡, besar tulisan. 2 kolom di tablet, 3 kolom di desktop */
+@media (min-width:640px){
+  .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .pair{grid-template-columns:minmax(0,1.2fr) minmax(var(--side-min),1fr);align-items:start}
+  .use-inline{display:none}
+}
+@media (min-width:1024px){
+  .toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Desktop: é punya posisi tetap. Judul, pilihan suasana, dan keterangan dibatasi lebarnya supaya tidak menimpa é.
+   Batas = sisi kiri tinta é dikurangi tepi kiri isi .wrap */
+@media (min-width:1200px){
+  .avoid-e{max-width:calc(100vw + var(--e-bleed) - var(--e-reach) - max(0px, (100vw - var(--wrap-max)) / 2) - var(--wrap-pad-max))}
+}
+/* Desktop: é di sampul utama tidak dipotong di bawah (ekornya jatuh di belakang kotak kaca langkah 3), hanya di kanan agar tidak ada gulir ke samping.
+   Dibungkus @supports karena tanpa clip, overflow-y:visible + overflow-x:hidden berubah menjadi area gulir */
+@supports (overflow:clip){
+  @media (min-width:1200px){.cover-bleed{overflow-x:clip;overflow-y:visible}}
+}
+/* Di bawah 1200px é punya satu posisi tetap: di belakang deretan kartu pertama. Posisinya (--e-y) dihitung skrip
+   seolah langkah 2 sudah terbuka, jadi é tidak berpindah saat langkah 2 membuka atau menutup. Selama nama kosong,
+   é tertutup oleh batas bawah sampul dan terungkap saat langkah 2 terbuka */
+@media (max-width:1199.98px){
+  :root{--cover-pad-top:var(--cover-pad-top-sm)}
+  .cover{--e-w:var(--e-w-tablet)}
+  .hero{--hero-pad-bottom:var(--hero-pad-closed)}
+  .hero.has-rec{--hero-pad-bottom:var(--hero-pad-open)}
+  .cover .glass-e{top:var(--e-y,0px);right:0;width:var(--e-w);height:auto;max-width:none}
+}
+@media (max-width:1023.98px){
+  .rail,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:899.98px){
+  .believe-e{--H:var(--believe-e-h-sm)}
+}
+/* HP dan layar sentuh: efek blur kaca dimatikan supaya gulir tetap ringan di browser bawaan WhatsApp.
+   Sebagai gantinya kotak kaca dibuat lebih pekat, supaya huruf é di belakangnya tidak mengganggu tulisan */
+@media (max-width:899.98px), (hover:none) and (pointer:coarse){
+  :root,.believe{
+    --glass-blur:none;
+    --glass: var(--L,linear-gradient(150deg,rgba(255,255,255,.86),rgba(243,245,247,.74))) var(--D,linear-gradient(150deg,rgba(46,48,50,.9),rgba(38,40,42,.84)));
+  }
+}
+@media (max-width:759.98px){
+  .site-link{display:none}
+}
+@media (max-width:719.98px){
+  /* Chip suasana jadi satu deretan geser. Tepinya memudar selama masih ada chip di luar layar; kelas diatur skrip */
+  #moods{--fade-l:0px;--fade-r:var(--mood-fade);flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--tray-pad));padding:var(--space-2) var(--tray-pad) var(--space-8);scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent 100%)}
+  #moods::-webkit-scrollbar{display:none}
+  #moods.can-left{--fade-l:var(--mood-fade)}
+  #moods.at-end{--fade-r:0px}
+}
+@media (max-width:639.98px){
+  .cover{--e-w:var(--e-w-phone)}
+  /* Kartu digeser ke samping; kartu berikutnya sengaja terlihat sebagian sebagai tanda bisa digeser */
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--tray-pad));padding:var(--space-2) var(--tray-pad) var(--space-12);scroll-padding-inline:var(--tray-pad)}
+  .rail>*{flex:0 0 var(--rail-card);scroll-snap-align:start}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .dlg{width:100%;max-width:100%;height:100%;max-height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);border-radius:0}
+  .dlg-small{width:calc(100% - 2 * var(--space-16));height:auto;max-height:calc(100% - 2 * var(--space-16));border-radius:var(--r-lg)}
+}
+@media (max-width:559.98px){
+  .topnav{gap:var(--space-4)}
+  .brand .bar,.brand .word{display:none}
+  .navlinks a{padding:0 var(--space-8);font-size:var(--fs-small)}
+  .lbl-lg{display:none}
+  .lbl-sm{display:inline}
+}
+
+/* Gerak: semua animasi hanya berjalan jika pengguna tidak memilih "kurangi gerakan" */
+@keyframes card-up{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:none}}
+/* Saat halaman dimuat (termasuk pilihan yang dipulihkan) tidak ada transisi; kelas dilepas skrip setelah tampilan pertama */
+.booting *,.booting *::before,.booting *::after{transition:none !important}
+@media (prefers-reduced-motion: no-preference){
+  .btn,.chip,.combo,.swatch,.save,.navlinks a{transition:background-color var(--dur-ui) ease,border-color var(--dur-ui) ease,color var(--dur-ui) ease}
+  /* Langkah 2 membuka: tinggi dan jarak atas, lalu sampul ikut memanjang. Penanda langkah 2 menutup dengan kurva yang sama,
+     jadi jumlah tinggi keduanya berubah mulus dan langkah 3 tidak melompat */
+  .rec,.rec-wait{transition:grid-template-rows var(--dur-reveal) var(--ease),margin-top var(--dur-reveal) var(--ease)}
+  /* Yang keluar memudar cepat lebih dulu, baru disembunyikan. Penanda langkah 2 yang kembali muncul sedikit setelah ruangnya mulai terbuka */
+  .rec-inner{transition:opacity var(--dur-exit) var(--ease),visibility 0s}
+  .rec.is-empty .rec-inner{opacity:0;transition:opacity var(--dur-exit) var(--ease-in),visibility 0s linear var(--dur-exit)}
+  .rec-wait-in{transition:opacity var(--dur-paint) var(--ease) var(--dur-exit),visibility 0s}
+  .rec-wait.is-gone .rec-wait-in{opacity:0;transition:opacity var(--dur-exit) var(--ease-in),visibility 0s linear var(--dur-exit)}
+  .hero-body{transition:padding-bottom var(--dur-reveal) var(--ease)}
+  /* Judul langkah 2, pilihan suasana, dan kartu naik berurutan. Jeda tiap elemen diatur lewat --d dari skrip */
+  .anim-up.is-in{animation:card-up var(--dur-rise) var(--ease) both;animation-delay:var(--d,0ms)}
+  /* Elemen yang masih di bawah layar menunggu di posisi awal animasi, lalu naik saat terlihat */
+  .anim-up.pre-in{opacity:0;transform:translateY(var(--rise))}
+  /* Warna latar pratinjau berpindah halus saat klien mengganti palet */
+  #inv,#inv-q{transition:background-color var(--dur-paint) ease,color var(--dur-paint) ease}
+}

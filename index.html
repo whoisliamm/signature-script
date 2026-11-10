@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signature Scripts · Ruang Coba Font énvelope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&text=%C3%A9&display=swap">
+<link rel="stylesheet" href="css/1-tokens.css">
+<link rel="stylesheet" href="css/2-base.css">
+<link rel="stylesheet" href="css/3-layout.css">
+<link rel="stylesheet" href="css/4-components.css">
+<link rel="stylesheet" href="css/5-sections.css">
+<link rel="stylesheet" href="css/6-responsive.css">
+<style>
+/* Huruf é kaca merujuk gradasi dan filter SVG di awal <body> lewat url(#…).
+   Sengaja ditulis di sini, bukan di file CSS: di file CSS terpisah sebagian browser (terutama Safari lama)
+   mencari #id itu di file CSS-nya, bukan di halaman, sehingga é tampil tanpa kaca. */
+:root,.believe{
+  --e-fill:   var(--L,url(#gl-fill)) var(--D,url(#gd-fill));
+  --e-rim:    var(--L,url(#gl-rim)) var(--D,url(#gd-rim));
+  --e-filter: var(--L,url(#gl-f)) var(--D,url(#gd-f));
+}
+.glass-text{font-family:var(--glyph);font-weight:400;fill:var(--e-fill);stroke:var(--e-rim);stroke-width:var(--e-stroke);filter:var(--e-filter)}
+</style>
+</head>
+<body>
+<!-- Gradasi dan filter huruf é kaca, dipakai bersama oleh sampul utama, sampul katalog, dan footer -->
+<svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Kaca terang -->
+    <linearGradient id="gl-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBFCFD" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#DCE5EE" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#EEF3F7" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="gl-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9BDD0"/>
+      <stop offset=".45" stop-color="#F4F8FB"/>
+      <stop offset="1" stop-color="#93AAC0"/>
+    </linearGradient>
+    <filter id="gl-f" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="7" specularConstant="1" specularExponent="24" lighting-color="#FFFFFF" result="s">
+        <feDistantLight azimuth="235" elevation="40"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="sh"/>
+      <feOffset in="sh" dx="10" dy="22" result="sho"/>
+      <feFlood flood-color="#6F86A0" flood-opacity=".26"/>
+      <feComposite in2="sho" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="si"/></feMerge>
+    </filter>
+    <!-- Kaca gelap: dipakai mode gelap dan footer -->
+    <linearGradient id="gd-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A3D41" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#26282B" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#303337" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="gd-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7D8C9A"/>
+      <stop offset=".45" stop-color="#B8C6D3"/>
+      <stop offset="1" stop-color="#6D7C8B"/>
+    </linearGradient>
+    <filter id="gd-f" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="6" specularConstant=".7" specularExponent="28" lighting-color="#C9D6E2" result="s">
+        <feDistantLight azimuth="235" elevation="42"/>
+      </feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="si"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="topbar">
+  <nav class="wrap topnav" aria-label="Navigasi utama">
+    <a class="brand" href="#top" data-go="top"><span class="mark" aria-hidden="true">é</span><span class="bar" aria-hidden="true"></span><span class="word">énvelope</span><span class="sr-only"> · kembali ke atas</span></a>
+    <ul class="navlinks">
+      <li><a href="#pilih" data-go="rec"><span class="lbl-lg">Pilih font</span><span class="lbl-sm">Pilih</span></a></li>
+      <li><a href="#undangan" data-go="undangan"><span class="lbl-lg">Lihat di undangan</span><span class="lbl-sm">Undangan</span></a></li>
+      <li><a href="#semua" data-go="semua">Semua font</a></li>
+    </ul>
+    <a class="site-link eyebrow" href="https://envelope.id" target="_blank" rel="noopener">envelope.id</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Halaman utama: ketik nama, pilih huruf, lihat dan kirim. Katalog lengkap ada di halaman #semua -->
+  <div id="view-main">
+    <section class="cover cover-bleed hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap cover-body hero-body">
+        <div class="hero-text">
+          <p class="eyebrow hero-eyebrow" lang="en">Font catalogue</p>
+          <h1 id="hero-title" lang="en">Signature Scripts</h1>
+          <p class="hero-sub" lang="en">Every name deserves its own <em>signature</em></p>
+          <p class="hero-lead">Ketik nama Anda dan pasangan. Nama itu langsung ditulis dengan font dari katalog énvelope, jadi Anda bisa membandingkannya sebelum memilih.</p>
+          <!-- Langkah 1 -->
+          <div class="name-form" id="nama">
+            <label for="sample"><span class="step">Langkah 1 dari 3</span>Ketik nama Anda &amp; pasangan</label>
+            <div class="name-row">
+              <input class="name-input" id="sample" type="text" placeholder="Raka &amp; Nadia" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="hero-msg">
+            </div>
+            <p class="name-msg" id="hero-msg" aria-live="polite">Setelah nama diketik, pilihan font muncul di bawah.</p>
+            <p class="restore-msg" id="restore-msg" hidden>Pilihan terakhir Anda sudah dimuat. <button class="link" type="button" id="restart">Mulai dari awal</button></p>
+          </div>
+        </div>
+        <!-- Langkah 2: tertutup selama nama kosong, terbuka dengan animasi setelah nama selesai diketik -->
+        <section class="rec is-empty" id="rec" aria-labelledby="rec-title">
+          <div class="rec-inner">
+            <div class="rec-head">
+              <div>
+                <span class="step">Langkah 2 dari 3</span>
+                <h2 class="avoid-e" id="rec-title">Pilih font untuk <em id="rec-names"></em></h2>
+                <p class="hint avoid-e rec-hint">Suka salah satu? Tekan “Coba di undangan”. Masih ragu? Tekan ♡ untuk menyimpannya dan mencobanya lagi di langkah 3.</p>
+              </div>
+              <div class="chips avoid-e" role="group" aria-label="Suasana tema" id="moods"></div>
+            </div>
+            <p class="hint avoid-e" id="mood-desc"></p>
+            <div class="rail" id="rec-fonts"></div>
+            <div class="rec-more">
+              <a class="btn btn-quiet" href="#semua" id="see-all">Belum ada yang cocok? Lihat semua font</a>
+            </div>
+          </div>
+        </section>
+        <!-- Penanda langkah 2 selama nama kosong, supaya klien tahu urutannya sebelum melihat langkah 3.
+             Diletakkan sesudah #rec (yang tingginya 0 saat tertutup) agar posisi huruf é tidak ikut bergeser -->
+        <div class="rec-wait avoid-e" id="rec-wait">
+          <div class="rec-wait-in">
+            <div class="rec-wait-box">
+              <span class="step">Langkah 2 dari 3</span>
+              <p class="rec-wait-title">Pilih font untuk nama Anda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="glass-e" viewBox="0 0 640 900" aria-hidden="true" focusable="false"><text class="glass-text" x="20" y="860" font-size="900">é</text></svg>
+    </section>
+
+    <div class="wrap panels" id="undangan-home">
+      <!-- Langkah 3: lihat di undangan, lalu kirim. Dari katalog, bagian ini dipindah ke dalam dialog pratinjau -->
+      <section class="panel" id="undangan" aria-labelledby="undangan-title">
+        <div class="panel-head">
+          <div>
+            <span class="step">Langkah 3 dari 3</span>
+            <h2 id="undangan-title">Lihat di undangan, lalu kirim</h2>
+          </div>
+          <p>Begini nama Anda tampil di undangan saat dibuka tamu lewat HP. Kalau sudah cocok, kirim pilihan ini ke admin énvelope.</p>
+        </div>
+        <div class="pair">
+          <div>
+            <p class="sample-tag" id="sample-tag">Font nama belum dipilih. Ketik nama Anda di langkah 1, lalu pilih font di langkah 2.</p>
+            <div class="stage glass">
+              <p class="frame-label">Sampul</p>
+              <div class="frame frame-cover">
+                <p class="state" id="pair-state" aria-live="polite"></p>
+                <div class="inv" id="inv">
+                  <p class="inv-eyebrow" id="i-eyebrow" lang="en">The Wedding of</p>
+                  <p class="inv-native" id="i-native" hidden></p>
+                  <p class="inv-names" id="i-names"></p>
+                  <span class="inv-rule" aria-hidden="true"></span>
+                  <p class="inv-title" id="i-title">Akad &amp; Resepsi</p>
+                  <p class="inv-body inv-date" id="i-date">Sabtu, 12 Desember 2026</p>
+                  <p class="inv-body" id="i-body">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.</p>
+                  <span class="inv-btn" id="i-btn">Buka undangan</span>
+                </div>
+              </div>
+              <!-- HP: aksi "Pakai font ini" di bawah sampul selama klien mencoba font; berganti jadi konfirmasi setelah dipakai -->
+              <div class="use-inline" id="use-inline" hidden>
+                <button class="btn btn-primary btn-wide" type="button" id="use-font-inline">Pakai font ini</button>
+                <p class="use-ok" id="use-ok" tabindex="-1" hidden></p>
+              </div>
+              <p class="frame-label" id="q-frame-label" hidden>Kutipan</p>
+              <div class="frame" id="q-frame" hidden>
+                <div class="inv inv-q" id="inv-q">
+                  <p class="q-ar" id="q-ar" lang="ar" dir="rtl" hidden></p>
+                  <p class="q-text" id="q-text"></p>
+                  <p class="q-src" id="q-src"></p>
+                </div>
+              </div>
+            </div>
+            <p class="caption">Tanggal dan kalimat di atas hanya isi contoh. Nanti diganti dengan data acara Anda.</p>
+          </div>
+
+          <div class="side">
+            <div class="box glass">
+              <div class="field"><label for="name2">Nama Anda &amp; pasangan</label><input class="name-input" id="name2" type="text" autocomplete="off" spellcheck="false" placeholder="Raka &amp; Nadia"></div>
+            </div>
+            <div class="box glass">
+              <h3>Font nama</h3>
+              <span class="badge badge-warn" id="cur-tag" aria-live="polite">Belum dipilih</span>
+              <div class="current solid">
+                <p class="current-name" id="cur-name"></p>
+                <button class="btn btn-sm" type="button" id="change-font">Pilih</button>
+              </div>
+              <div class="use-row" id="use-row" hidden>
+                <button class="btn btn-primary btn-wide" type="button" id="use-font">Pakai font ini</button>
+                <button class="btn btn-quiet btn-sm" type="button" id="back-font" hidden></button>
+              </div>
+              <div id="saved-wrap" hidden>
+                <button class="saved-link" type="button" id="compare-open"><span class="heart" aria-hidden="true">♥</span><span id="saved-label"></span></button>
+              </div>
+            </div>
+            <div class="box glass">
+              <h3>Font judul dan isi</h3>
+              <div class="combos" id="combos" role="group" aria-label="Font judul dan isi"></div>
+            </div>
+            <div class="box glass">
+              <h3>Warna latar</h3>
+              <!-- Diisi skrip dari PALETTES, supaya warna dan nama palet hanya ditulis sekali -->
+              <div class="swatches" id="swatches" role="group" aria-label="Warna latar"></div>
+            </div>
+            <div class="box glass">
+              <h3><button class="q-toggle" type="button" id="q-toggle" aria-expanded="false" aria-controls="q-panel"><span><span class="q-title">Kutipan atau ayat</span> <span class="q-opt">(opsional)</span></span><span class="q-chev" id="q-chev" aria-hidden="true">+</span></button></h3>
+              <p class="small" id="q-note">Kalau tidak diatur, undangan memakai font kutipan bawaan template.</p>
+              <div id="q-panel" hidden>
+                <div class="chips" id="q-modes" role="group" aria-label="Jenis kutipan">
+                  <button class="chip" type="button" data-mode="biasa" aria-pressed="true">Kutipan biasa</button>
+                  <button class="chip" type="button" data-mode="ayat" aria-pressed="false">Ayat dengan teks Arab</button>
+                </div>
+                <div class="combos" id="q-combos" role="group" aria-label="Font kutipan"></div>
+                <button class="btn btn-quiet btn-sm" type="button" id="q-more" aria-expanded="false" aria-controls="q-combos">Lihat pilihan lain</button>
+                <div class="ar-wrap" id="ar-wrap" hidden>
+                  <p class="small q-group">Font teks Arab</p>
+                  <div class="combos" id="ar-combos" role="group" aria-label="Font teks Arab"></div>
+                </div>
+              </div>
+            </div>
+            <div class="send">
+              <div class="summary solid" id="send-summary" hidden>
+                <p class="summary-title">Yang akan dikirim ke admin</p>
+                <dl class="summary-list" id="summary-list"></dl>
+                <p class="summary-note">“Rekomendasi” artinya pilihan dari kami yang belum Anda ganti. Boleh dibiarkan kalau sudah cocok.</p>
+              </div>
+              <a class="btn btn-primary btn-wide" id="send-wa" href="#" target="_blank" rel="noopener" hidden>Kirim lewat WhatsApp</a>
+              <button class="btn btn-primary btn-wide" type="button" id="copy-choice" aria-describedby="send-hint">Salin pilihan saya</button>
+              <!-- Setelah tombol WhatsApp ditekan: halaman tidak bisa tahu apakah WhatsApp benar-benar terbuka,
+                   jadi klien yang mengonfirmasi. Tanda selesai baru tampil setelah klien menjawab "Ya" -->
+              <div class="wa-check" id="wa-check" role="group" aria-labelledby="wa-check-title" hidden>
+                <p class="done-title" id="wa-check-title">Pesan sudah terkirim di WhatsApp?</p>
+                <p class="small">Kalau WhatsApp terbuka, tekan kirim di sana lalu kembali ke halaman ini.</p>
+                <div class="wa-check-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="wa-yes">Ya, sudah terkirim</button>
+                  <button class="btn btn-sm" type="button" id="wa-no">WhatsApp tidak terbuka</button>
+                </div>
+              </div>
+              <div class="done" id="send-done" role="status" hidden>
+                <p class="done-title" id="done-title" tabindex="-1"></p>
+                <p class="small" id="done-body"></p>
+              </div>
+              <p class="send-hint" id="send-hint" aria-live="polite"></p>
+              <p class="small" id="admin-line" hidden></p>
+            </div>
+          </div>
+        </div>
+        <!-- Pratinjau mini di HP: salinan kecil bingkai yang sedang diubah, tampil saat bingkai besar tidak terlihat -->
+        <div class="mini dock" id="mini" aria-hidden="true" hidden>
+          <div class="mini-in">
+            <p class="mini-label" id="mini-label">Pratinjau sampul</p>
+            <div class="mini-card" id="mini-cover">
+              <p class="mini-names" id="m-names"></p>
+              <p class="mini-title" id="m-title">Akad &amp; Resepsi</p>
+              <p class="mini-body" id="m-body">Sabtu, 12 Desember 2026</p>
+            </div>
+            <div class="mini-card" id="mini-quote" hidden>
+              <p class="mini-ar" id="m-ar" lang="ar" dir="rtl" hidden></p>
+              <p class="mini-q" id="m-q"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Halaman katalog lengkap: dibuka lewat #semua, kembali ke halaman utama dengan tombol Kembali -->
+  <div id="view-semua" hidden>
+    <section class="panel cover cat-hero" id="semua" aria-labelledby="semua-title">
+      <div class="wrap cover-body">
+        <a class="back avoid-e" href="#kembali" id="back-main"><span aria-hidden="true">←</span> Kembali ke pilihan saya</a>
+        <div class="panel-head">
+          <h2 class="avoid-e" id="semua-title">Semua 303 font</h2>
+          <p class="avoid-e">Tekan “Coba di undangan” untuk melihat font itu di undangan. Tanda ♡ hanya untuk mengingat font yang Anda suka. Yang dikirim ke admin hanya font yang Anda pilih.</p>
+        </div>
+      </div>
+      <svg class="glass-e" viewBox="0 0 640 900" aria-hidden="true" focusable="false"><text class="glass-text" x="20" y="860" font-size="900">é</text></svg>
+      <div class="wrap panels-cat">
+        <div class="toolbar glass">
+          <div class="field"><label for="name3">Nama Anda &amp; pasangan</label><input class="name-input" id="name3" type="text" autocomplete="off" spellcheck="false" placeholder="Raka &amp; Nadia"></div>
+          <div class="field"><label for="q">Cari nama font</label><input id="q" type="search" placeholder="Ketik nama font, kalau sudah tahu" autocomplete="off"></div>
+          <div class="field"><label for="f-mood">Suasana</label>
+            <select id="f-mood"><option value="">Semua suasana</option></select></div>
+          <div class="field"><label for="f-style">Gaya</label>
+            <select id="f-style">
+              <option value="">Semua gaya</option>
+              <option value="fo">Huruf sambung resmi</option>
+              <option value="inf">Huruf sambung santai</option>
+              <option value="hw">Tulisan tangan</option>
+              <option value="up">Huruf tegak</option>
+              <option value="br">Goresan kuas</option>
+              <option value="lw">Gaya buku tulis</option>
+              <option value="other">Ada huruf Mandarin, Jepang, dan lainnya</option>
+            </select></div>
+          <label class="check"><input id="f-saved" type="checkbox"> <span>Hanya yang ditandai (<span id="saved-count">0</span>)</span></label>
+          <div class="field"><label for="size">Besar tulisan</label><input id="size" type="range" min="24" max="80" step="2" value="36"></div>
+        </div>
+        <div class="result-line">
+          <p id="result-count"></p>
+          <!-- Pengumuman jumlah hasil untuk pembaca layar, diperbarui setelah klien berhenti mengetik -->
+          <p class="sr-only" id="result-live" aria-live="polite"></p>
+          <button class="btn btn-quiet btn-sm" id="reset-filters" type="button">Hapus semua filter</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="more" id="more" hidden>
+          <button class="btn" type="button" id="more-btn">Tampilkan 24 lagi</button>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <p id="empty-msg"></p>
+          <button class="btn" type="button" id="empty-reset">Hapus semua filter</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Pratinjau di atas katalog: bagian #undangan dipindah ke sini saat dibuka dari katalog -->
+<dialog class="dlg" id="preview-dlg" aria-labelledby="undangan-title">
+  <div class="dlg-bar"><button class="btn btn-quiet btn-sm" type="button" id="preview-close">Tutup dan kembali ke katalog</button></div>
+  <div class="dlg-body" id="preview-slot"></div>
+</dialog>
+
+<!-- Salin manual: dipakai saat browser menolak salin otomatis -->
+<dialog class="dlg dlg-small" id="copy-dlg" aria-labelledby="copy-title">
+  <div class="dlg-body">
+    <h2 class="dlg-title" id="copy-title">Salin pesan ini</h2>
+    <p class="small" id="copy-desc">Browser ini tidak mengizinkan salin otomatis. Teksnya sudah kami blok. Di HP, tekan lama lalu pilih “Salin”. Di komputer, tekan Ctrl+C. Setelah itu tempel di chat dengan admin énvelope.</p>
+    <textarea class="copy-box" id="copy-text" readonly aria-describedby="copy-desc"></textarea>
+    <p class="small" id="copy-admin" hidden></p>
+    <button class="btn btn-primary" type="button" id="copy-close">Selesai</button>
+  </div>
+</dialog>
+
+<!-- Bandingkan font bertanda ♡: sampul kecil berdampingan dengan nama, font judul, dan warna yang sedang dipilih -->
+<dialog class="dlg" id="compare-dlg" aria-labelledby="compare-title">
+  <div class="dlg-bar"><button class="btn btn-quiet btn-sm" type="button" id="compare-close">Tutup</button></div>
+  <div class="dlg-body">
+    <div class="cmp-head">
+      <h2 class="dlg-title" id="compare-title">Bandingkan font yang Anda tandai</h2>
+      <p class="small">Nama dan warna latar mengikuti pilihan Anda. Tekan “Coba di undangan” untuk melihat font itu lebih besar.</p>
+    </div>
+    <div class="cmp-grid" id="compare-grid"></div>
+  </div>
+</dialog>
+
+<!-- Bar pilihan: muncul setelah klien memilih huruf, mengarah ke langkah terakhir -->
+<div class="choice-bar dock" id="choice-bar" hidden>
+  <div class="wrap choice-in">
+    <p class="choice-txt"><span id="bar-label">Sedang dicoba</span><span class="choice-font" id="bar-font"></span></p>
+    <button class="btn btn-primary btn-sm" type="button" id="bar-go">Lihat di undangan</button>
+  </div>
+</div>
+
+<footer class="believe">
+  <div class="wrap believe-inner">
+    <p class="eyebrow" lang="en">What we believe</p>
+    <h2 class="believe-h" lang="en">A memorable wedding starts with a <em>memorable invitation.</em></h2>
+    <p class="believe-body">Di sampul undangan, nama Anda ditulis paling besar. Pilih fontnya di sini, lalu tim énvelope menyusun bagian lainnya.</p>
+  </div>
+  <div class="believe-e">
+    <svg class="glass-e" viewBox="0 0 640 900" aria-hidden="true" focusable="false"><text class="glass-text" x="20" y="860" font-size="900">é</text></svg>
+    <div class="believe-foot">
+      <div class="lockup" role="img" aria-label="Logo énvelope"><span class="mark" aria-hidden="true">é</span><span class="bar" aria-hidden="true"></span><span class="word" aria-hidden="true">énvelope</span></div>
+      <p class="believe-links"><a href="https://envelope.id" target="_blank" rel="noopener">envelope.id</a><span aria-hidden="true">•</span><a href="https://www.instagram.com/envelope.id/" target="_blank" rel="noopener">@envelope.id</a></p>
+      <p class="believe-fine" lang="en">© 2026 énvelope. All rights reserved.</p>
+    </div>
+  </div>
+  <div class="believe-tail"></div>
+</footer>
+
+<script src="js/fonts-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

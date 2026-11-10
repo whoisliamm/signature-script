@@ -1,0 +1,189 @@
+/* ---------- 5. Section ---------- */
+
+/* Navbar: bar "Font catalogue | envelope.id" dari sampul, menempel di atas */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:var(--bw) solid var(--line)}
+.topnav{display:flex;align-items:center;gap:var(--space-8) var(--space-16);min-height:var(--topbar-h)}
+.brand{display:inline-flex;align-items:center;gap:var(--space-8);min-height:var(--tap);margin-right:auto;font-family:var(--serif);color:var(--ink);text-decoration:none;border-radius:var(--r-sm)}
+.brand .mark{font-size:var(--fs-logo);line-height:1}
+.brand .bar{width:var(--bw);height:var(--logo-bar-h);background:var(--field)}
+.brand .word{font-size:var(--fs-body);font-weight:500}
+.navlinks{display:flex;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.navlinks a{--c-ink:var(--muted);--c-ink-hover:var(--ink);position:relative;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--space-12);font-size:var(--fs-ui);font-weight:500;color:var(--c-ink);background:var(--c-bg);text-decoration:none;white-space:nowrap;border-radius:var(--r-sm)}
+.navlinks a[aria-current="true"]{--c-ink:var(--ink);font-weight:600}
+/* Aksen miring di atas menu aktif = aksen pada huruf é */
+.navlinks a[aria-current="true"]::before{content:"";position:absolute;left:50%;top:var(--space-4);width:var(--nav-accent-w);height:var(--nav-accent-h);background:var(--accent);border-radius:var(--nav-accent-h);transform:translateX(-50%) rotate(-24deg)}
+.lbl-sm{display:none}
+.site-link{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--space-4);color:var(--muted);text-decoration:none}
+
+/* Sampul halaman utama */
+.hero-body{padding-bottom:var(--hero-pad-bottom)}
+.hero-text{max-width:var(--hero-text-w)}
+.hero-eyebrow{margin-bottom:clamp(var(--space-12),2vw,var(--space-24));color:var(--muted)}
+.hero h1{font-family:var(--sans);font-weight:300;font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.02em;color:var(--ink)}
+.hero-sub{margin-top:clamp(var(--space-8),1.6vw,var(--space-16));font-family:var(--serif);font-size:var(--fs-sub);line-height:1.25;color:var(--ink)}
+.hero-lead{max-width:44ch;margin-top:var(--space-16);line-height:1.6}
+
+/* Langkah 1: kolom nama */
+.name-form{max-width:var(--name-form-w);margin-top:clamp(var(--space-24),4vw,var(--space-48))}
+.name-form label{display:block;margin-bottom:var(--space-4)}
+.name-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-12) var(--space-16)}
+.name-row input[type="text"]{flex:1 1 var(--name-input-min);width:auto;min-height:var(--ctl-xl);padding:var(--space-8) var(--space-2);font-family:var(--serif);font-size:var(--fs-name-input);color:var(--ink);background:transparent;border:0;border-bottom:var(--bw-ctl) solid var(--field);border-radius:0}
+.name-row input[type="text"]::placeholder{color:var(--muted);opacity:.75}
+@media (hover:hover){.name-row input[type="text"]:hover{border-bottom-color:var(--ink)}}
+.name-row input[type="text"]:focus-visible{outline:none;border-bottom:var(--bw-focus) solid var(--accent-ink);box-shadow:0 var(--bw-focus) 0 0 var(--accent-ink)}
+.name-msg{min-height:1.5em;margin-top:var(--space-8)}
+
+/* Langkah 2: rekomendasi. Tertutup selama nama kosong, sehingga langkah 3 berada tepat di bawah kolom nama.
+   Setelah nama selesai diketik, tinggi dianimasikan dari 0fr ke 1fr dan mendorong langkah 3 ke bawah */
+.rec{--tray-pad:var(--wrap-pad);position:relative;z-index:2;display:grid;grid-template-rows:1fr;margin-top:var(--flow-gap);scroll-margin-top:var(--space-12)}
+/* min-width:0 menahan isi selebar kolom; tanpa ini deretan kartu di HP melebar ke ukuran isinya dan tidak bisa digeser */
+.rec-inner{min-width:0;min-height:0}
+.rec.is-empty{grid-template-rows:0fr;margin-top:0}
+.rec.is-empty .rec-inner{visibility:hidden;overflow:hidden}
+/* Selama membuka, isi dipotong atas-bawah saja: bayangan kaca dan deretan kartu HP tetap terlihat sampai tepi layar */
+.rec.is-opening .rec-inner{clip-path:inset(0 -100vw)}
+.rec-head{display:flex;flex-direction:column;gap:var(--space-16)}
+.rec-head h2{overflow-wrap:anywhere}
+.hint{margin-top:var(--space-8)}
+.rec-more{display:flex;justify-content:center;margin-top:var(--space-32)}
+/* Penanda langkah 2 selama nama kosong: garis putus-putus dan warna redup = langkah ini belum terbuka */
+/* Menutup dengan pola yang sama seperti .rec (1fr → 0fr), jadi bisa berbalik arah di tengah jalan tanpa melompat.
+   Padding dan garis ada di kotak terdalam, karena padding item grid tidak ikut menyusut ke 0fr */
+.rec-wait{position:relative;z-index:2;display:grid;grid-template-rows:1fr;margin-top:var(--flow-gap)}
+.rec-wait-in{min-height:0;overflow:hidden}
+.rec-wait-box{padding-top:var(--space-16);border-top:var(--bw-ctl) dashed var(--field)}
+.rec-wait.is-gone{grid-template-rows:0fr;margin-top:0}
+.rec-wait.is-gone .rec-wait-in{visibility:hidden}
+.rec-wait .step{color:var(--muted)}
+.rec-wait-title{color:var(--muted)}
+
+/* Langkah 3: lihat di undangan */
+#undangan-home{position:relative;z-index:2}
+.panels{padding-block:clamp(var(--space-24),4vw,var(--space-48)) var(--space-64)}
+.sample-tag{margin-bottom:var(--space-12);padding:var(--space-8) var(--space-12);font-size:var(--fs-small);font-weight:600;text-align:center;color:var(--warn);background:var(--warn-bg);border-radius:var(--r-sm)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:var(--space-12);padding:clamp(var(--space-16),3vw,var(--space-32))}
+/* Sampul dan kutipan di bingkai terpisah, masing-masing diberi label */
+.frame+.frame-label{margin-top:var(--space-16)}
+.frame{width:100%;max-width:var(--frame-w);overflow:hidden;border-radius:var(--r-md)}
+.caption{margin-top:var(--space-8);text-align:center}
+/* Status muat font tampil di atas bingkai sampul, supaya klien tahu nama belum memakai font aslinya */
+.frame-cover{position:relative}
+#pair-state{position:absolute;inset:var(--space-8) var(--space-8) auto;z-index:1;margin:0;text-align:center}
+#pair-state:not(:empty){padding:var(--space-4) var(--space-12);color:var(--ink);background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-sm)}
+.box{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-16)}
+.current{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);padding:var(--space-8) var(--space-8) var(--space-8) var(--space-16)}
+.current-name{font-size:var(--fs-display-lg);line-height:1.4;overflow-wrap:anywhere}
+.q-group{margin-top:var(--space-8)}
+#q-more{align-self:flex-start}
+/* Kutipan opsional: tertutup = undangan memakai font kutipan bawaan template */
+.q-toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);width:100%;min-height:var(--tap);padding:0;font-weight:600;text-align:left;color:var(--ink)}
+.q-opt{font-weight:400;color:var(--muted)}
+.q-chev{flex:none;font-weight:400;color:var(--accent-ink)}
+#q-panel{display:flex;flex-direction:column;gap:var(--space-12)}
+/* Font teks Arab: pilihan sendiri di bawah font kutipan, hanya untuk ayat */
+.ar-wrap{display:flex;flex-direction:column;gap:var(--space-8)}
+/* Font bertanda ♡ di langkah 3: cukup satu tautan ke dialog bandingkan, supaya kotak Font nama tetap ringkas */
+.saved-link{display:inline-flex;align-items:center;gap:var(--space-8);min-height:var(--tap);padding:0;font-size:var(--fs-ui);font-weight:600;text-align:left;color:var(--accent-ink)}
+/* Tombol "Pakai font ini": font yang sedang dicoba baru menjadi pilihan setelah klien menekannya */
+.use-row{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+/* HP: "Pakai font ini" tepat di bawah sampul, karena kotak Font nama ada jauh di bawah pratinjau.
+   Di desktop kotak Font nama sudah bersebelahan dengan pratinjau, jadi tombol ini disembunyikan (lihat bagian responsif) */
+.use-inline{width:100%;max-width:var(--frame-w)}
+.use-ok{padding:var(--space-8) 0;font-size:var(--fs-ui);font-weight:600;text-align:center;color:var(--accent-ink);overflow-wrap:anywhere}
+/* Kirim: ringkasan isi pesan, supaya klien melihat apa yang dikirim sebelum menekan tombol */
+.send{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-4) 0}
+.send-hint[data-warn="true"]{color:var(--warn);font-weight:600}
+.summary{display:flex;flex-direction:column;gap:var(--space-8);margin-bottom:var(--space-8);padding:var(--space-12) var(--space-16)}
+.summary-list{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-4) var(--space-12);margin:0;font-size:var(--fs-small)}
+.summary-list dt{color:var(--muted)}
+.summary-list dd{margin:0;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+/* Tanda "rekomendasi" di ringkasan: pilihan dari kami yang belum diganti klien */
+.summary-list .rec-mark{font-weight:400;color:var(--muted)}
+/* Setelah mengirim atau menyalin: klien tahu prosesnya selesai dan apa langkah berikutnya */
+.done{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-12) var(--space-16);background:var(--tag-bg);border-radius:var(--r-md)}
+.done-title{font-size:var(--fs-ui);font-weight:600;color:var(--accent-ink)}
+/* Konfirmasi setelah tombol WhatsApp ditekan: bentuk sama dengan kotak selesai, ditambah dua tombol jawaban */
+.wa-check{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--tag-bg);border-radius:var(--r-md)}
+.wa-check-actions{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+
+/* Contoh undangan di dalam bingkai. Ukuran huruf dari token --inv-*; jenis huruf diatur skrip sesuai pilihan klien */
+/* Nama pasangan di semua salinan undangan (bingkai, pratinjau mini, bandingkan): sedikit ruang untuk ekor huruf sambung */
+.inv-names,.mini-names,.mini-ar,.cmp-names{max-width:100%;padding:0 .3em}
+.inv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-12);min-height:var(--inv-min-h);padding:var(--space-48) var(--space-24);text-align:center}
+.inv.inv-q{min-height:0;gap:var(--space-16)}
+.inv-eyebrow{font-size:var(--inv-body);letter-spacing:.2em}
+.inv-native{font-size:var(--inv-native);line-height:1.3}
+.inv-names{font-size:var(--inv-name);line-height:1.3;overflow-wrap:anywhere}
+.inv-rule{width:var(--rule-w);height:var(--bw);margin:var(--space-4) 0;background:currentColor;opacity:.55}
+.inv-title{font-size:var(--inv-title);line-height:1.2}
+.inv-body{max-width:32ch;font-size:var(--inv-body);line-height:1.6}
+.inv-btn{display:inline-block;margin-top:var(--space-8);padding:var(--space-12) var(--space-24);font-size:var(--inv-btn);letter-spacing:.06em;border:var(--bw) solid currentColor;border-radius:var(--r-xs)}
+.inv-date,.inv-btn,.q-src{font-weight:600}
+.q-ar{max-width:100%;font-size:var(--inv-ar);line-height:2;overflow-wrap:anywhere}
+.q-text{max-width:34ch;font-size:var(--inv-body);font-style:italic;line-height:1.7}
+.q-src{font-size:var(--inv-btn);letter-spacing:.06em}
+
+/* Pratinjau mini (HP): menempel di bawah layar saat kontrol langkah 3 terlihat tetapi bingkai besar tidak */
+.mini{padding:var(--space-8) var(--wrap-pad) calc(env(safe-area-inset-bottom,0px) + var(--space-8));box-shadow:var(--shadow-float)}
+.mini-in{max-width:var(--frame-w);margin:0 auto}
+.mini-label{margin-bottom:var(--space-4);font-size:var(--fs-caption);font-weight:600;color:var(--muted)}
+.mini-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);height:var(--mini-card-h);padding:var(--space-8) var(--space-16);overflow:hidden;text-align:center;border-radius:var(--r-md);box-shadow:inset 0 0 0 var(--bw) var(--line)}
+.mini-names,.mini-ar{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini-names{font-size:var(--mini-name);line-height:1.3}
+.mini-title{font-size:var(--mini-title);line-height:1.3}
+.mini-body{font-size:var(--mini-body);line-height:1.4}
+.mini-ar{font-size:var(--mini-ar);line-height:1.8}
+.mini-q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:34ch;overflow:hidden;font-size:var(--mini-quote);font-style:italic;line-height:1.5}
+/* Di dialog katalog, isi bisa digulir sampai tombol kirim tidak tertutup pratinjau mini */
+.dlg #undangan.has-mini{padding-bottom:calc(var(--mini-space) + env(safe-area-inset-bottom,0px))}
+html:has(#undangan.has-mini),.dlg:has(#undangan.has-mini){scroll-padding-bottom:var(--mini-space)}
+
+/* Dialog bandingkan font bertanda ♡: sampul kecil berdampingan */
+.cmp-head{display:flex;flex-direction:column;gap:var(--space-4);margin-bottom:var(--space-16)}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cmp-card-min),1fr));gap:var(--space-16)}
+.cmp-card{display:flex;flex-direction:column;overflow:hidden}
+.cmp-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-8);min-height:var(--cmp-cover-h);padding:var(--space-24) var(--space-16);text-align:center}
+.cmp-names{font-size:var(--cmp-name);line-height:1.3;overflow-wrap:anywhere}
+.cmp-sub{font-size:var(--cmp-title);line-height:1.3}
+.cmp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-8);padding:var(--space-12) var(--space-16);border-top:var(--bw) solid var(--line)}
+.cmp-name{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+
+/* Halaman katalog #semua */
+.cat-hero .panel-head{margin-bottom:0}
+.back{display:inline-flex;align-items:center;gap:var(--space-4);min-height:var(--tap);margin-bottom:var(--space-12);padding:0 var(--space-4);font-size:var(--fs-ui);font-weight:600;text-decoration:none;border-radius:var(--r-sm)}
+.panels-cat{position:relative;z-index:2;padding-block:var(--flow-gap) var(--flow-end)}
+/* Kontrol katalog dikurangi ke yang dipahami klien: nama di contoh, cari, gaya. Tanda hati dan ukuran di baris kedua */
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16);margin-bottom:var(--space-16);padding:var(--space-16)}
+.result-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-8) var(--space-16);margin:0 0 var(--space-16)}
+.more{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);margin-top:var(--space-32)}
+.empty{padding:var(--space-32);text-align:center;border:var(--bw-ctl) dashed var(--field);border-radius:var(--r-lg)}
+.empty p{margin-bottom:var(--space-12)}
+
+/* Bar pilihan: selalu menunjukkan langkah berikutnya setelah klien memilih huruf */
+.choice-bar{padding:var(--space-12) 0 calc(env(safe-area-inset-bottom,0px) + var(--space-12))}
+.choice-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
+.choice-txt{min-width:0;line-height:1.3}
+.choice-font{display:block;overflow:hidden;font-size:var(--fs-display-md);line-height:1.3;color:var(--ink);white-space:nowrap;text-overflow:ellipsis}
+.choice-bar .btn{flex:none}
+
+/* Footer: halaman "What we believe", selalu arang (saklar tema dikunci di bagian token) */
+.believe{position:relative;overflow:hidden;text-align:center;color:var(--ink);background:var(--bg)}
+.believe-inner{position:relative;z-index:2;padding-block:var(--believe-pad-top) 0}
+.believe .eyebrow{color:var(--muted)}
+.believe-h{max-width:24ch;margin:var(--space-16) auto 0;font-family:var(--serif);font-weight:400;font-size:var(--fs-statement);line-height:1.2}
+.believe-body{max-width:46ch;margin:var(--space-16) auto 0;line-height:1.7;color:var(--ink-soft)}
+/* Ukuran huruf é diukur dari glyph-nya: aksen di y 90–290, lubang bowl di y 415–560 (viewBox 900).
+   Logo dan tautan diletakkan di dalam lubang bowl, seperti halaman referensi.
+   --H = tinggi é footer. Rasio: .5222 = 470/900 (tinggi area), .7111 = 640/900 (lebar SVG), .3611 = 325/900 (awal bowl) */
+.believe-e{--H:var(--believe-e-h);position:relative;height:calc(var(--H) * .5222);margin-top:clamp(var(--space-32),5vw,var(--space-64))}
+.believe .glass-e{left:50%;top:calc(var(--H) * -.1);width:calc(var(--H) * .7111);height:var(--H);max-width:none;transform:translateX(-43.75%)}
+.believe-foot{position:absolute;z-index:2;inset:calc(var(--H) * .3611) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--space-16)}
+.believe-tail{height:calc(env(safe-area-inset-bottom,0px) + var(--space-32))}
+.lockup{display:inline-flex;align-items:center;gap:var(--space-12);font-family:var(--serif);color:var(--ink)}
+.lockup .mark{font-size:var(--fs-logo-lg);line-height:1}
+.lockup .bar{width:var(--bw);height:var(--logo-bar-h-lg);background:var(--muted)}
+.lockup .word{font-size:var(--fs-logo-word-lg);font-weight:500}
+.believe-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-8);margin-top:var(--space-4);font-size:var(--fs-ui)}
+.believe-links a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--space-4);color:var(--ink);text-decoration:none}
+.believe-links span{color:var(--muted)}
+.believe-fine{margin:var(--space-4) auto 0;font-size:var(--fs-caption);line-height:1.6;color:var(--muted)}
